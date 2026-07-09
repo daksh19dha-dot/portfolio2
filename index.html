@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daksh Singh — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#eef1f8;
+    --bg-2:#f7f5fb;
+    --ink:#1c1f33;
+    --ink-soft:#5a5f77;
+    --glass:rgba(255,255,255,0.55);
+    --glass-border:rgba(255,255,255,0.75);
+    --indigo:#5b62f5;
+    --indigo-soft:#8b90ff;
+    --rose:#ff7a94;
+    --rose-soft:#ffb3c2;
+    --shadow:0 20px 50px rgba(70,80,150,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(139,144,255,0.35), transparent 40%),
+      radial-gradient(circle at 88% 15%, rgba(255,179,194,0.35), transparent 40%),
+      radial-gradient(circle at 20% 85%, rgba(139,144,255,0.25), transparent 45%),
+      radial-gradient(circle at 90% 90%, rgba(255,122,148,0.25), transparent 45%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Space Grotesk', sans-serif;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+
+  ::selection{background:var(--indigo-soft); color:#fff;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--indigo);
+    outline-offset:3px;
+  }
+
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky;
+    top:18px;
+    z-index:100;
+    margin:18px auto 0;
+    max-width:760px;
+    padding:0 20px;
+  }
+  .nav-glass{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-radius:100px;
+    padding:12px 12px 12px 22px;
+    box-shadow:var(--shadow);
+  }
+  .nav-brand{
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:0.5px;
+  }
+  .nav-links{
+    display:flex;
+    gap:4px;
+  }
+  .nav-links a{
+    font-size:0.85rem;
+    font-weight:500;
+    color:var(--ink-soft);
+    padding:8px 16px;
+    border-radius:100px;
+    transition:all .25s ease;
+  }
+  .nav-links a:hover{
+    background:rgba(91,98,245,0.1);
+    color:var(--indigo);
+  }
+
+  /* HERO */
+  .hero{
+    padding:110px 0 70px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.78rem;
+    font-weight:600;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--indigo);
+    background:rgba(91,98,245,0.1);
+    padding:7px 14px;
+    border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--rose);
+    box-shadow:0 0 0 4px rgba(255,122,148,0.2);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.5vw, 4rem);
+    line-height:1.05;
+    font-weight:700;
+    letter-spacing:-1px;
+  }
+  .hero h1 span{
+    background:linear-gradient(100deg, var(--indigo), var(--rose));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.role{
+    margin-top:16px;
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .hero p.desc{
+    margin-top:18px;
+    max-width:520px;
+    color:var(--ink-soft);
+    font-size:1rem;
+    line-height:1.65;
+  }
+  .hero-cta{
+    margin-top:32px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:0.92rem;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(100deg, var(--indigo), var(--indigo-soft));
+    color:#fff;
+    box-shadow:0 12px 30px rgba(91,98,245,0.35);
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 16px 36px rgba(91,98,245,0.45);}
+  .btn-ghost{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+  .btn-ghost:hover{transform:translateY(-3px);}
+
+  .avatar-wrap{
+    position:relative;
+    width:230px;
+    height:230px;
+    justify-self:center;
+  }
+  .avatar-ring{
+    position:absolute;
+    inset:-14px;
+    border-radius:50%;
+    background:conic-gradient(from 120deg, var(--indigo), var(--rose), var(--indigo-soft), var(--indigo));
+    filter:blur(2px);
+    opacity:0.7;
+    animation:spin 12s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .avatar{
+    position:relative;
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .avatar-initials{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:4.2rem;
+    font-weight:700;
+    background:linear-gradient(100deg, var(--indigo), var(--rose));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .avatar-badge{
+    position:absolute;
+    bottom:6px;
+    right:6px;
+    background:#fff;
+    border-radius:100px;
+    padding:8px 14px;
+    font-size:0.75rem;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(70,80,150,0.2);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .avatar-badge .pulse{
+    width:8px;height:8px;border-radius:50%;
+    background:#3ecb6a;
+    box-shadow:0 0 0 3px rgba(62,203,106,0.25);
+  }
+
+  /* SECTION SHARED */
+  section{padding:60px 0;}
+  .section-head{
+    margin-bottom:36px;
+  }
+  .section-tag{
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--rose);
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem, 3vw, 2.2rem);
+    font-weight:700;
+    letter-spacing:-0.5px;
+  }
+
+  .glass-card{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ABOUT */
+  .about-card{
+    padding:36px 40px;
+    font-size:1.05rem;
+    line-height:1.75;
+    color:var(--ink-soft);
+  }
+  .about-card strong{color:var(--ink);}
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{
+    position:relative;
+    padding-left:28px;
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:6px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(var(--indigo), var(--rose));
+    opacity:0.35;
+  }
+  .timeline-item{
+    position:relative;
+    padding:28px 30px;
+  }
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-28px;
+    top:34px;
+    width:13px;height:13px;
+    border-radius:50%;
+    background:var(--indigo);
+    box-shadow:0 0 0 5px rgba(91,98,245,0.18);
+  }
+  .timeline-item.current::before{background:var(--rose); box-shadow:0 0 0 5px rgba(255,122,148,0.2);}
+  .ti-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .ti-head h3{font-size:1.15rem; font-weight:700;}
+  .ti-date{
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--indigo);
+    background:rgba(91,98,245,0.1);
+    padding:4px 12px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .ti-head .current-tag{
+    color:var(--rose);
+    background:rgba(255,122,148,0.14);
+  }
+  .ti-org{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    font-weight:500;
+  }
+  .timeline-item ul{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .timeline-item li{
+    font-size:0.93rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+    padding-left:18px;
+    position:relative;
+  }
+  .timeline-item li::before{
+    content:'—';
+    position:absolute;
+    left:0;
+    color:var(--indigo-soft);
+  }
+
+  /* SKILLS + STRENGTHS GRID */
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .mini-card{
+    padding:26px 26px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .mini-icon{
+    flex-shrink:0;
+    width:44px;height:44px;
+    border-radius:14px;
+    background:linear-gradient(135deg, var(--indigo), var(--rose));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:1.2rem;
+  }
+  .mini-card h3{
+    font-size:1rem;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .mini-card p{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* TECH TAGS */
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:24px;
+  }
+  .tag{
+    padding:9px 18px;
+    border-radius:100px;
+    font-size:0.85rem;
+    font-weight:600;
+    background:rgba(255,255,255,0.6);
+    border:1px solid var(--glass-border);
+    color:var(--ink);
+    transition:transform .2s ease;
+  }
+  .tag:hover{transform:translateY(-2px);}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  .ach-card{
+    padding:26px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .ach-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--indigo);
+  }
+  .ach-card p{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    font-weight:500;
+    line-height:1.4;
+  }
+
+  /* EDUCATION */
+  .edu-item{
+    padding:22px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-left h3{font-size:1rem; font-weight:700; margin-bottom:3px;}
+  .edu-left p{font-size:0.85rem; color:var(--ink-soft);}
+  .edu-right{
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--rose);
+    background:rgba(255,122,148,0.12);
+    padding:6px 14px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+
+  /* CERT + LANG */
+  .cert-list{display:flex; flex-direction:column; gap:12px;}
+  .cert-item{
+    padding:16px 22px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:0.9rem;
+    font-weight:500;
+  }
+  .cert-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--indigo);
+    flex-shrink:0;
+  }
+  .lang-row{display:flex; gap:16px; margin-top:16px;}
+  .lang-chip{
+    padding:14px 22px;
+    flex:1;
+    text-align:center;
+  }
+  .lang-chip strong{display:block; font-size:1rem; margin-bottom:4px;}
+  .lang-chip span{font-size:0.8rem; color:var(--ink-soft);}
+
+  /* CONTACT / FOOTER */
+  .contact-card{
+    padding:50px 44px;
+    text-align:center;
+  }
+  .contact-card h2{
+    font-size:clamp(1.7rem, 4vw, 2.4rem);
+    margin-bottom:14px;
+  }
+  .contact-card p{
+    color:var(--ink-soft);
+    max-width:460px;
+    margin:0 auto 30px;
+    font-size:1rem;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  footer{
+    text-align:center;
+    padding:30px 0 50px;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr; text-align:center;}
+    .hero p.desc{margin:18px auto 0;}
+    .hero-cta{justify-content:center;}
+    .avatar-wrap{width:180px;height:180px;}
+    .avatar, .avatar-ring{width:180px; height:180px;}
+    .avatar-initials{font-size:3.2rem;}
+    .grid-2{grid-template-columns:1fr;}
+    .ach-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .nav-glass{justify-content:center;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .avatar-ring{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-glass">
+    <div class="nav-brand">Daksh<span style="color:var(--indigo)">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Open to web development roles</span>
+      <h1>Daksh Singh<br><span>builds clean, functional web experiences.</span></h1>
+      <p class="role">BCA Student · Web Development Intern @ VS Infotech</p>
+      <p class="desc">Motivated computer applications student based in Jaipur, learning HTML, CSS, JavaScript and WordPress on real client projects — with a marketing background that helps me build sites people actually find and use.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#experience">View experience</a>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar">
+        <span class="avatar-initials">DS</span>
+      </div>
+      <div class="avatar-badge"><span class="pulse"></span> Available</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <span class="section-tag">About</span>
+      <h2>Profile</h2>
+    </div>
+    <div class="glass-card about-card">
+      Motivated <strong>BCA student</strong> with hands-on knowledge of HTML, CSS, JavaScript, and web development. A quick learner who's eager to gain practical experience and grow as a <strong>Web Developer</strong> or <strong>Software Developer</strong> — currently applying that on live client projects as a web development intern, after starting my career in digital marketing.
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-tag">Experience</span>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="glass-card timeline-item current">
+        <div class="ti-head">
+          <h3>Web Development Intern</h3>
+          <span class="ti-date current-tag">Jul 2026 – Present</span>
+        </div>
+        <div class="ti-org">VS Infotech</div>
+        <ul>
+          <li>Assisting in SEO optimization and digital marketing campaigns to improve website performance.</li>
+          <li>Managing website content updates, image optimization, and page maintenance.</li>
+          <li>Learning and implementing HTML, CSS, JavaScript, WordPress, and responsive web development techniques.</li>
+          <li>Collaborating with development and marketing teams to deliver client projects on time.</li>
+        </ul>
+      </div>
+      <div class="glass-card timeline-item">
+        <div class="ti-head">
+          <h3>Digital Marketing Intern</h3>
+          <span class="ti-date">Dec 2025 – Feb 2026</span>
+        </div>
+        <div class="ti-org">Marketing Internship</div>
+        <ul>
+          <li>Assisted in planning and executing social media marketing campaigns across multiple platforms.</li>
+          <li>Created, scheduled, and managed engaging social media content to improve audience reach.</li>
+          <li>Performed basic SEO, keyword research, and competitor analysis to support marketing strategies.</li>
+          <li>Supported the team in digital marketing campaigns and prepared performance reports.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-tag">Skills</span>
+      <h2>What I bring</h2>
+    </div>
+    <div class="grid-2">
+      <div class="glass-card mini-card">
+        <div class="mini-icon">🏏</div>
+        <div>
+          <h3>Cricket</h3>
+          <p>Teamwork, discipline, and strategic thinking.</p>
+        </div>
+      </div>
+      <div class="glass-card mini-card">
+        <div class="mini-icon">🚴</div>
+        <div>
+          <h3>Bike Riding</h3>
+          <p>Passion for exploring new places and adventure.</p>
+        </div>
+      </div>
+      <div class="glass-card mini-card">
+        <div class="mini-icon">💪</div>
+        <div>
+          <h3>Gym & Fitness</h3>
+          <p>Committed to maintaining physical fitness and self-discipline.</p>
+        </div>
+      </div>
+      <div class="glass-card mini-card">
+        <div class="mini-icon">📡</div>
+        <div>
+          <h3>Learning New Technologies</h3>
+          <p>Continuously exploring new tools and technologies to enhance technical skills.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tag-row">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">WordPress</span>
+      <span class="tag">Responsive Design</span>
+      <span class="tag">SEO Basics</span>
+      <span class="tag">Data Analytics</span>
+      <span class="tag">Digital Marketing</span>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="section-head">
+      <span class="section-tag">Recognition</span>
+      <h2>Milestones</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="glass-card ach-card">
+        <div class="ach-num">🥈</div>
+        <p>District Level Weightlifting Silver Medalist</p>
+      </div>
+      <div class="glass-card ach-card">
+        <div class="ach-num">✓</div>
+        <p>Completed Digital Marketing Internship</p>
+      </div>
+      <div class="glass-card ach-card">
+        <div class="ach-num">●</div>
+        <p>Currently working as Web Development Intern at VS Infotech</p>
+      </div>
+      <div class="glass-card ach-card">
+        <div class="ach-num">◇</div>
+        <p>Developed a personal portfolio website using HTML, CSS & JavaScript</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <span class="section-tag">Education</span>
+      <h2>Academic background</h2>
+    </div>
+    <div>
+      <div class="glass-card edu-item">
+        <div class="edu-left">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>IPS Business School, Jaipur</p>
+        </div>
+        <div class="edu-right">2025 – 28</div>
+      </div>
+      <div class="glass-card edu-item">
+        <div class="edu-left">
+          <h3>Senior Secondary (12th – PCM)</h3>
+          <p>Shivalik Public School</p>
+        </div>
+        <div class="edu-right">2024 · 66%</div>
+      </div>
+      <div class="glass-card edu-item">
+        <div class="edu-left">
+          <h3>Secondary (10th)</h3>
+          <p>BSM Public School</p>
+        </div>
+        <div class="edu-right">2023 · 68%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & LANGUAGES -->
+  <section id="certifications">
+    <div class="section-head">
+      <span class="section-tag">Certifications</span>
+      <h2>Credentials & languages</h2>
+    </div>
+    <div class="cert-list">
+      <div class="glass-card cert-item"><span class="cert-dot"></span> Bachelor of Computer Applications (BCA), in progress — 2025 to Present</div>
+      <div class="glass-card cert-item"><span class="cert-dot"></span> Data Analytics Certification, 2026</div>
+      <div class="glass-card cert-item"><span class="cert-dot"></span> Digital Marketing Certification, 2026</div>
+    </div>
+    <div class="lang-row">
+      <div class="glass-card lang-chip"><strong>English</strong><span>Native</span></div>
+      <div class="glass-card lang-chip"><strong>Hindi</strong><span>Native</span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="glass-card contact-card">
+      <h2>Let's build something together</h2>
+      <p>Open to web development and software development opportunities, internships, and freelance projects.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:dakshsingha001@gmail.com">✉ Email me</a>
+        <a class="btn btn-ghost" href="tel:9079187063">📞 9079187063</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/daksh-singh-1385463b9" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Designed & built with care · Jaipur, Rajasthan · © 2026 Daksh Singh
+</footer>
+
+</body>
+</html>
